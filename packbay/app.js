@@ -38,7 +38,8 @@ const now = () => new Date().toLocaleTimeString('en-AU', { hour:'numeric', minut
 const wide = () => matchMedia('(min-width:900px)').matches;
 const order = () => S.orders.find(o => o.no === ui.order);
 const cur = () => order() && order().lines[ui.line];
-let timer; const toast = (m, undo) => { const t = $('#toast'); t.textContent = m; if (undo) { const b = document.createElement('button'); b.textContent = 'Undo'; b.onclick = () => { undo(); t.className = ''; }; t.append(b); } t.className = 'on' + (undo ? ' u' : ''); clearTimeout(timer); timer = setTimeout(() => t.className = '', undo ? 7000 : 2600); };
+let timer; const toast = (m, undo) => { const t = $('#toast'); t.textContent = m; if (undo) { const b = document.createElement('button'); b.textContent = 'Undo'; b.onclick = () => { undo(); hush(); }; t.append(b); } t.className = 'on' + (undo ? ' u' : ''); clearTimeout(timer); timer = setTimeout(hush, undo ? 7000 : 2600); };
+const hush = () => { const t = $('#toast'), b = $('button', t); t.className = ''; if (b) b.remove(); };
 function note(text, n, id) { S.log.unshift({ t:now(), text, n, id }); S.log = S.log.slice(0, 30); }
 
 /* ---- actions ---- */
@@ -161,7 +162,7 @@ function land() { // keep keyboard and screen reader users where the change happ
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b) return;
-  const { a, v, n } = b.dataset, y = scrollY; if (['picked','adj','fill','reset'].includes(a)) $('#toast').className = ''; // undo only covers the last thing you did
+  const { a, v, n } = b.dataset, y = scrollY; if (['picked','adj','fill','reset'].includes(a)) hush(); // undo only covers the last thing you did
   if (a === 'item' || a === 'bay') ui.last = { a, v }; if (a === 'close') ui.back = ui.last;
   if (act[a](v, n) === 'keep') return;
   save(); draw(); scrollTo(0, a === 'go' || a === 'order' ? 0 : y);

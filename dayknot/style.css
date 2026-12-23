@@ -155,4 +155,3 @@ small{font-size:16px;color:var(--soft)}
 .d-top div{min-width:0}
 .desk .work{min-height:calc(100vh - 150px)}
 @media(max-width:899px){#toast.u{left:12px;max-width:calc(100vw - 88px);transform:none}}
-#toast:not(.on){visibility:hidden}

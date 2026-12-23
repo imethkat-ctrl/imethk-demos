@@ -39,7 +39,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '
 const ico = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${(ICONS[n] || ICONS.star).replace(/(\.\d)00/g, '$1')}</svg>`;
 const line = p => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
 const I = { back:'M14.5 5.5 8 12l6.5 6.5', plus:'M12 5v14M5 12h14', tick:'m5 12.5 4.5 4.5L19 7.5', play:'M8 5.5v13l10-6.5z', today:'M5 6h14v13H5zM5 10h14M9 4v4M15 4v4', chart:'M5 19V11M12 19V5M19 19v-6', bell:'M3 12h18M6 7.5v9M9 9.5v5M18 7.5v9M15 9.5v5' };
-let timer; const toast = (m, undo) => { const t = $('#toast'); t.textContent = m; if (undo) { const b = document.createElement('button'); b.textContent = 'Undo'; b.onclick = () => { undo(); t.className = ''; }; t.append(b); } t.className = 'on' + (undo ? ' u' : ''); clearTimeout(timer); timer = setTimeout(() => t.className = '', undo ? 7000 : 2600); };
+let timer; const toast = (m, undo) => { const t = $('#toast'); t.textContent = m; if (undo) { const b = document.createElement('button'); b.textContent = 'Undo'; b.onclick = () => { undo(); hush(); }; t.append(b); } t.className = 'on' + (undo ? ' u' : ''); clearTimeout(timer); timer = setTimeout(hush, undo ? 7000 : 2600); };
+const hush = () => { const t = $('#toast'), b = $('button', t); t.className = ''; if (b) b.remove(); };
 
 /* ---- numbers ---- */
 const val = (h, k) => (S.hist[k] || {})[h.id] || 0;

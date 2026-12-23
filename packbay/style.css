@@ -220,4 +220,3 @@ h2+.wait{border:0}
 #toast button{margin-left:14px;font-weight:800;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 6px}
 #toast.u{pointer-events:auto;padding:4px 14px 4px 20px}
 .found{width:100%}
-#toast:not(.on){visibility:hidden}
