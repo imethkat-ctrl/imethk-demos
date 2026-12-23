@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinder &amp; Crust: wood-fired pizza, order online</title>
+<meta name="description" content="Build a half and half pizza, pick a time and order for pickup or delivery. A sample ordering website.">
+<meta name="theme-color" content="#CF2915">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><circle cx='20' cy='20' r='20' fill='%23FFF3DC'/><path d='M20 4a16 16 0 0 0 0 32z' fill='%23CF2915'/><path d='M20 4a16 16 0 0 1 0 32z' fill='%231C0F0B'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#menu">Skip to the menu</a>
+<header class="top">
+  <a class="logo" href="#half" aria-label="Cinder and Crust, back to the top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#FFF3DC"/><path d="M19 5a15 15 0 0 0 0 30z" fill="#CF2915"/><path d="M21 5a15 15 0 0 1 0 30z" fill="#1C0F0B"/></svg><span>Cinder &amp; Crust</span></a>
+  <nav aria-label="Main"><a href="#half">Half and half</a><a href="#menu">Menu</a><a href="#find">Hours and delivery</a></nav>
+  <button class="bask" id="bask" data-a="open"></button>
+</header>
+
+<main>
+<section class="half" id="half">
+  <h1><span>Half<br>this</span> <span>half<br>that</span></h1>
+  <div class="pie big" id="pie" role="img"></div>
+  <div class="pick l" id="pickL" role="group" aria-label="Left half"></div>
+  <div class="pick r" id="pickR" role="group" aria-label="Right half"></div>
+  <div class="deal" id="deal"></div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="mhead"><h2>Menu</h2><div class="tabs" id="tabs" role="group" aria-label="Show"></div></div>
+  <div id="list"></div>
+  <p class="allergy">Everything is made in one kitchen with wheat, milk, egg and nuts. If you have an allergy, call us on <a href="tel:+61355500188">03 5550 0188</a> before you order.</p>
+</section>
+
+<section class="oven"><img src="oven.webp" width="1300" height="867" alt="A pizza on the stone at the mouth of a wood-fired oven" loading="lazy"><div><h2>In at 430 degrees, out in 90 seconds.</h2><p>We cook with split red gum, one pizza at a time. That's why you pick a time when you order: yours goes in just before you walk through the door.</p><a class="btn" href="#half">Build a half and half</a></div></section>
+
+<section class="find" id="find">
+  <div><h2>Pick up</h2><p class="big2">31 Furnace Road, Emberton</p><p id="open"></p><dl id="hours"></dl></div>
+  <div><h2>Delivery</h2><p>Type your postcode to see if we come to you.</p>
+    <form id="zone" novalidate><label for="zpost">Your postcode</label><div class="inl"><input id="zpost" name="post" inputmode="numeric" maxlength="4" autocomplete="postal-code" placeholder="3998" aria-describedby="zmsg"><button class="btn dark">Check</button></div><p id="zmsg" class="msg" role="status"></p></form>
+    <dl id="zones"></dl></div>
+</section>
+</main>
+<footer><p><b>Sample project by Imeth K.</b> Cinder &amp; Crust is a made-up business. Orders stay on this device and nothing is sent.</p><a href="#half">Back to the top</a></footer>
+
+<div class="bar" id="bar" hidden></div>
+<dialog class="sheet" id="sheet" aria-label="Choose your pizza"><div class="in"></div><div class="toast" role="status" aria-live="polite"></div></dialog>
+<dialog class="cart" id="cart" aria-label="Your order"><div class="in"></div><div class="toast" role="status" aria-live="polite"></div></dialog>
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
