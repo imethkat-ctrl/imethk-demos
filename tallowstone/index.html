@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#211F1C">
+<meta name="description" content="Sample website for a small landscaping business. Draw your yard, pick what goes in it and see a rough price. Tallowstone is a made-up business.">
+<title>Tallowstone Landscapes | Decks, stone walls and native gardens</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23211F1C'/%3E%3Cpath fill='%23F8C61E' d='M5 7h13v8H5zM20 7h7v8h-7zM5 17h7v8H5zM14 17h13v8H14z'/%3E%3C/svg%3E">
+<link rel="preload" href="anybody-wide.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fire.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#plan">Skip to the yard planner</a>
+
+<header class="hero">
+  <img class="bgp" src="fire.webp" width="1344" height="896" alt="Example image: a steel fire bowl on a gravel circle at dusk, with a curved stone bench and native grasses behind">
+  <div class="bar">
+    <a class="logo" href="#top"><svg viewBox="0 0 32 26" aria-hidden="true"><path d="M0 0h18v12H0zM20 0h12v12H20zM0 14h11v12H0zM13 14h19v12H13z"/></svg><span>Tallowstone<small>Landscapes</small></span></a>
+    <nav aria-label="Main"><a href="#plan">Price my yard</a><a href="#photos">Photos</a><a href="#areas">Areas</a><a href="#questions">Questions</a></nav>
+    <a class="call" href="tel:+61355500142" aria-label="Call 03 5550 0142"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 3.500 9.500 4l1.500 4.500-2 1.700c1 2.200 2.600 3.800 4.800 4.800l1.700-2 4.500 1.500.5 3c0 1.600-1.200 3-3 3C10 20.500 3.500 14 3.500 6.500c0-1.800 1.400-3 3-3z"/></svg><span>03 5550 0142</span></a>
+  </div>
+  <div class="say" id="top">
+    <h1><span>We build</span> <span>the yard.</span> <span>You light</span> <span>the fire.</span></h1>
+    <p>Decks, stone walls, paving and native gardens in Melbourne's outer east.</p>
+    <a class="btn" href="#plan">Price my yard</a>
+  </div>
+</header>
+
+<main>
+<section id="plan" class="plan" aria-labelledby="plan-h">
+  <div class="ph"><h2 id="plan-h" tabindex="-1">Draw your yard, see a rough price</h2><p>Drag the yellow corner, then pick what goes in.</p></div>
+  <div class="sheet">
+    <div class="board" id="board"><svg id="draw" role="img" aria-labelledby="plan-alt"></svg>
+      <span class="dim dw" aria-hidden="true"></span><span class="dim dd" aria-hidden="true"></span>
+      <button class="grip" type="button" aria-label="Yard size. Drag, or use the arrow keys"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4M4 4l6 6M16 20h4v-4M20 20l-6-6"/></svg></button></div>
+    <p class="vh" id="plan-alt" aria-live="polite"></p>
+    <div class="size"><div class="step"><button type="button" data-a="w" data-v="-1" aria-label="Less wide">−</button><span>Wide <b id="ow"></b></span><button type="button" data-a="w" data-v="1" aria-label="Wider">+</button></div><div class="step"><button type="button" data-a="d" data-v="-1" aria-label="Less deep">−</button><span>Deep <b id="od"></b></span><button type="button" data-a="d" data-v="1" aria-label="Deeper">+</button></div><p id="oa"></p></div>
+  </div>
+  <div class="picks"><ul id="picks"></ul>
+    <div class="price"><p class="lbl">Rough price</p><p class="big" id="price" aria-live="polite"></p><p id="weeks"></p><button class="btn" type="button" data-a="send">Send this for a real quote</button><p class="fine">These are example figures. A real quote needs a visit and a tape measure.</p></div>
+  </div>
+</section>
+
+<section id="photos" class="photos" aria-labelledby="ph-h">
+  <h2 id="ph-h">The sort of thing we build</h2>
+  <div class="wallp" id="gal"></div>
+</section>
+
+<section id="areas" class="areas" aria-labelledby="ar-h">
+  <div><h2 id="ar-h">Do we work near you?</h2>
+  <form id="pc" novalidate><label for="code">Your postcode</label><div><input id="code" inputmode="numeric" maxlength="4" autocomplete="postal-code" placeholder="3136" aria-describedby="code-r"><button class="btn">Check</button></div></form>
+  <p id="code-r" class="res" role="status">Type your postcode, or tap your suburb on the wall.</p></div>
+  <div class="stones" id="stones" role="group" aria-label="Suburbs we work in"></div>
+</section>
+
+<section id="questions" class="qs" aria-labelledby="q-h">
+  <h2 id="q-h">Before you ring</h2>
+  <div>
+    <details open><summary>How close is the price guide to a real quote?</summary><p>It gives you a range to think about, and that's all. Slope, clay, rock, old concrete and how we get a digger in can all move it. We measure up on site before we give you a fixed price.</p></details>
+    <details><summary>Do I need a permit for a deck or a wall?</summary><p>Sometimes. In Victoria a retaining wall 1 metre or higher needs a building permit, and a lower one near your boundary can too. Many decks need one as well. Your council or a building surveyor can tell you for your block, and we'd sort it out with you before any digging.</p></details>
+    <details><summary>When is the best time to plant natives?</summary><p>Autumn is the pick out here. The soil is still warm and the rain is on its way, so roots settle in before summer. Decks, walls and paving can go in at any time of year.</p></details>
+    <details><summary>Can you get in through a narrow side gate?</summary><p>A small digger needs about 1 metre. If your gate is tighter than that we can still do it by hand, but it takes longer. Tell us the width in the form and we'll plan for it.</p></details>
+    <details><summary>Can we do it in stages?</summary><p>Yes. Walls and drainage go first, then paving and decks, then planting and lawn. You can stop after any stage and pick it up again later.</p></details>
+  </div>
+</section>
+
+<section id="quote" class="quote" aria-labelledby="qt-h">
+  <img class="bgp" src="gravel.webp" width="1344" height="896" loading="lazy" alt="">
+  <div class="qin" id="qin">
+    <form id="qf" novalidate>
+      <h2 id="qt-h" tabindex="-1">Get a real quote</h2>
+      <p class="lead">Tell us how to reach you. Your plan comes along with it.</p>
+      <div class="two"><div class="f"><label for="name">Your name</label><input id="name" autocomplete="name" aria-describedby="name-e"><p class="e" id="name-e"></p></div>
+      <div class="f"><label for="phone">Phone</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="phone-e"><p class="e" id="phone-e"></p></div></div>
+      <div class="two"><div class="f"><label for="email">Email</label><input id="email" type="email" inputmode="email" autocomplete="email" aria-describedby="email-e"><p class="e" id="email-e"></p></div>
+      <div class="f"><label for="post">Postcode</label><input id="post" inputmode="numeric" maxlength="4" autocomplete="postal-code" aria-describedby="post-e post-n"><p class="e" id="post-e"></p><p class="n" id="post-n"></p></div></div>
+      <fieldset class="seg"><legend>When would you like to start?</legend><div><label><input type="radio" name="when" value="As soon as you can" checked><span>Soon</span></label><label><input type="radio" name="when" value="In the next 6 months"><span>In 6 months</span></label><label><input type="radio" name="when" value="Just getting ideas"><span>Just ideas</span></label></div></fieldset>
+      <fieldset class="seg"><legend>How wide is your side gate?</legend><div><label><input type="radio" name="gate" value="Under 1 metre"><span>Under 1 m</span></label><label><input type="radio" name="gate" value="1 metre or more"><span>1 m or more</span></label><label><input type="radio" name="gate" value="Not sure" checked><span>Not sure</span></label></div></fieldset>
+      <div class="f"><label for="note">Anything else? (optional)</label><textarea id="note" rows="2" maxlength="300" placeholder="The back slopes down to the fence"></textarea></div>
+      <p class="bad" role="alert"></p>
+      <button class="btn">Ask for a quote</button>
+      <p class="fine">This is a sample form. It checks what you type but doesn't send it anywhere.</p>
+    </form>
+    <aside class="mine" aria-label="Your plan"><h3>Your plan</h3><svg id="mini" role="img" aria-labelledby="plan-alt"></svg><dl id="lines"></dl><a href="#plan">Change the plan</a></aside>
+  </div>
+</section>
+</main>
+
+<footer><p class="logo"><svg viewBox="0 0 32 26" aria-hidden="true"><path d="M0 0h18v12H0zM20 0h12v12H20zM0 14h11v12H0zM13 14h19v12H13z"/></svg><span>Tallowstone<small>Landscapes</small></span></p><p><a href="tel:+61355500142">03 5550 0142</a><br><a href="mailto:hello@tallowstone.example.com">hello@tallowstone.example.com</a></p><p>Sample project by Imeth K. Tallowstone is a made&#8209;up business. The photos are example images and the prices are example figures.</p></footer>
+
+<div class="dock" id="dock"><a class="dcall" href="tel:+61355500142" aria-label="Call 03 5550 0142"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 3.500 9.500 4l1.500 4.500-2 1.700c1 2.200 2.600 3.800 4.800 4.800l1.700-2 4.500 1.500.5 3c0 1.600-1.200 3-3 3C10 20.500 3.500 14 3.500 6.500c0-1.800 1.400-3 3-3z"/></svg><span>Call</span></a><p><b id="dprice"></b><span id="dweeks"></span></p><button class="btn" type="button" data-a="dock">Price my yard</button></div>
+
+<dialog id="view" aria-label="Photo"><img id="vimg" src="wall.webp" alt=""><div><p id="vcap"></p><button type="button" data-a="pic" data-v="-1" aria-label="Previous photo">←</button><button type="button" data-a="pic" data-v="1" aria-label="Next photo">→</button><button type="button" data-a="shut" aria-label="Close">×</button></div></dialog>
+<script src="app.js"></script>
+</body>
+</html>
