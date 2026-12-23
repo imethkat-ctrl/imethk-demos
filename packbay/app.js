@@ -58,6 +58,7 @@ const act = {
     act.onward();
   },
   short() { const was = JSON.stringify(S), at = { order:ui.order, line:ui.line, view:ui.view }, o = order(), l = cur(), s = sku(l.id); l.short = true; note(`Short ${l.n - l.got} x ${s.name}, order ${o.no}`, 0, s.id); act.onward(); toast(`Marked ${l.n - l.got} short`, () => { S = JSON.parse(was); Object.assign(ui, at, { count:0 }); ui.bay = sku(cur().id).bay; save(); draw(); land(); }); },
+  found() { cur().short = false; ui.count = 0; },
   onward() {
     const o = order();
     if (left(o)) return act.line(o.lines.findIndex(todo));
@@ -93,7 +94,7 @@ function itemCard(s, big) {
   <div class="ic-a"><button data-a="adj" data-v="${s.id}" data-n="-1" aria-label="Remove one">&minus;1</button><button data-a="adj" data-v="${s.id}" data-n="1" aria-label="Add one">+1</button><button class="dark" data-a="fill" data-v="${s.id}">Fill to ${s.max}</button></div></div>`;
 }
 function orderRow(o) {
-  const d = done(o), inner = `<span class="o-due">${!d ? o.due : o.lines.some(l => l.got) ? 'Ready' : 'On hold'}</span><span class="o-main"><b>${esc(o.shop)}</b><small>${o.no}, ${d && shorts(o) ? `${shorts(o)} short` : o.town}</small></span><span class="o-dots" role="img" aria-label="${o.lines.length - left(o)} of ${o.lines.length} items picked">${o.lines.map(l => `<i class="${l.got >= l.n ? 'f' : l.short ? 's' : l.got ? 'h' : ''}"></i>`).join('')}</span>${ico(d ? 'check' : 'next')}`;
+  const d = done(o), inner = `<span class="o-due">${!d ? o.due : o.lines.some(l => l.got) ? 'Ready' : 'On hold'}</span><span class="o-main"><b>${esc(o.shop)}</b><small>${o.no}, ${d && shorts(o) ? `${shorts(o)} short` : o.town}</small></span><span class="o-dots" role="img" aria-label="${o.lines.filter(l => l.got >= l.n).length} of ${o.lines.length} items picked${shorts(o) ? `, ${shorts(o)} short` : ''}">${o.lines.map(l => `<i class="${l.got >= l.n ? 'f' : l.short ? 's' : l.got ? 'h' : ''}"></i>`).join('')}</span>${ico(!d ? 'next' : o.lines.some(l => l.got) ? 'check' : 'x')}`;
   return d ? `<div class="order done">${inner}</div>` : `<button class="order" data-a="order" data-v="${o.no}">${inner}</button>`;
 }
 function list() {
@@ -113,7 +114,7 @@ function picker() {
   <div class="pk-item"><h2>${esc(s.name)}</h2><p>${s.id}, ${s.qty} on the shelf</p></div>
   ${soon.length ? `<div class="then"><small>After this</small>${soon.map(x => `<p><b>${bayName(sku(x.id).bay)}</b><span>${esc(sku(x.id).name)}</span><b>${x.n - x.got}</b></p>`).join('')}</div>` : ''}
   ${want > 0 ? `<div class="pk-do"><div class="step"><button data-a="minus" aria-label="One less">&minus;</button><div><strong>${ui.count}</strong><small>of ${want}</small></div><button data-a="plus" aria-label="One more">+</button></div>
-  <div class="pk-a"><button class="ghost" data-a="all">All ${want}</button><button class="hi" data-a="picked">Picked</button></div><button class="nope" data-a="short">Not enough here</button></div>` : `<p class="empty">${l.short ? 'You marked this one short.' : 'You have already picked this one.'}</p>`}</section>`;
+  <div class="pk-a"><button class="ghost" data-a="all">All ${want}</button><button class="hi" data-a="picked">Picked</button></div><button class="nope" data-a="short">Not enough here</button></div>` : `<p class="empty">${l.short ? 'You marked this one short.' : 'You have already picked this one.'}</p>${l.short ? '<div class="pk-do"><button class="ghost found" data-a="found">I found it</button></div>' : ''}`}</section>`;
 }
 function waiting(s) {
   const w = open().flatMap(o => o.lines.filter(l => l.id === s.id && todo(l)).map(l => [o, l.n - l.got]));
@@ -160,10 +161,11 @@ function land() { // keep keyboard and screen reader users where the change happ
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b) return;
-  const { a, v, n } = b.dataset, y = scrollY;
+  const { a, v, n } = b.dataset, y = scrollY; if (['picked','adj','fill','reset'].includes(a)) $('#toast').className = ''; // undo only covers the last thing you did
   if (a === 'item' || a === 'bay') ui.last = { a, v }; if (a === 'close') ui.back = ui.last;
   if (act[a](v, n) === 'keep') return;
   save(); draw(); scrollTo(0, a === 'go' || a === 'order' ? 0 : y);
+  const un = a === 'short' && $('#toast.u button'); if (un) return un.focus();
   const f = document.querySelector(`[data-a="${a}"]${v ? `[data-v="${CSS.escape(v)}"]` : ''}${n ? `[data-n="${n}"]` : ''}`);
   if (f && !$('.sheet') && a !== 'order') f.focus({ preventScroll:true }); else if (!$('.sheet') || a === 'item' || a === 'bay') land(); else f && f.focus({ preventScroll:true });
 });
