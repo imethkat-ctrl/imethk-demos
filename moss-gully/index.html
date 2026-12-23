@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moss Gully Coffee: how sales are going</title>
+<meta name="description" content="A sales page for a small coffee roaster that reads like a morning note.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%232440E0'/%3E%3Cpath d='M4 12l12 12 12-12a12 12 0 0 1-24 0' fill='%23fff'/%3E%3Ccircle cx='16' cy='10' r='4' fill='%23E0B48A'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#chart">Skip to the chart</a>
+<header class="bar">
+  <a class="logo" href="#top" id="top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#2440E0"/><path d="M0 16a16 16 0 0 0 32 0L24.500 9.500 16 20 7.500 9.500z" fill="#fff" opacity=".2"/><path d="M3.500 13.500 16 26 28.500 13.500" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="16" cy="11" rx="3.600" ry="4.800" fill="#E8BE94" transform="rotate(28 16 11)"/></svg>Moss Gully Coffee</a>
+  <p class="today" id="today"></p>
+  <form class="filters" id="filters" aria-label="What to show">
+    <label><span>Dates</span><select id="range"><option value="month">This month</option><option value="last">Last month</option><option value="weeks">12 weeks</option><option value="year">This year</option></select></label>
+    <label><span>Sold where</span><select id="ch"><option value="All">All sales</option><option>Wholesale</option><option>Online</option><option>Market</option></select></label>
+    <label><span>Compare with</span><select id="cmp"><option value="before">vs last month</option><option value="year">vs last year</option></select></label>
+  </form>
+</header>
+<main>
+  <h1 class="note" id="note"></h1>
+  <section class="chart" id="chart" aria-labelledby="ct">
+    <div class="chead"><div><h2 id="ct"></h2><p id="cs"></p></div><ul class="legend" id="legend"></ul></div>
+    <div class="plot" id="plot"></div>
+    <div class="extra" id="extra"></div>
+    <div class="cfoot"><button type="button" class="btn" id="nums" aria-expanded="false" aria-controls="table">See the numbers</button><button type="button" class="btn" id="csv">Download CSV</button><p id="saved" role="status"></p></div>
+    <div class="scroll" id="table" hidden tabindex="0" role="region" aria-label="The numbers in this chart"></div>
+  </section>
+  <div class="two">
+    <section class="best" aria-labelledby="bt"><h2 id="bt">Best sellers</h2><p class="sub" id="bs"></p><div id="best"></div></section>
+    <section class="quiet" aria-labelledby="qt"><h2 id="qt"></h2><p class="sub" id="qs"></p><ul id="quiet"></ul></section>
+  </div>
+</main>
+<footer><p>Sample project by Imeth K. Moss Gully Coffee is a made-up business.</p><p>The cafes and sales are made up too. This page always thinks it's 17 December 2026.</p></footer>
+<p class="sr" id="live" aria-live="polite"></p>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

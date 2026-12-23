@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Docketlark: invoices and receipts, typed up for you</title>
+<meta name="description" content="Docketlark reads supplier invoices and receipts and fills in a tidy sheet. Try it on four sample papers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FFA9C4'/%3E%3Cpath d='M6 9h9a8 8 0 0 1 8 8v8H12a6 6 0 0 1-6-6zM23 13l5 2-5 3z' fill='%23071412'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#sheet">Skip to the sheet</a>
+<header class="top">
+  <a class="logo" href="#try" aria-label="Docketlark, back to the top">
+    <svg viewBox="0 0 34 30" aria-hidden="true"><path d="M1 3h13a11 11 0 0 1 11 11v13l-4-3-4 3-4-3-4 3A12 12 0 0 1 1 15z"/><path d="M26 9l7 3-7 4z"/><circle cx="18.5" cy="11.5" r="1.9" class="eye"/></svg>
+    Docketlark</a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a><a href="#reads">What it reads</a><a href="#prices">Prices</a><a href="#questions">Questions</a>
+  </nav>
+  <a class="btn small" href="#start">Start free</a>
+  <details class="menu"><summary>Menu</summary><div><a href="#how">How it works</a><a href="#reads">What it reads</a><a href="#prices">Prices</a><a href="#questions">Questions</a><a href="#start">Start free</a></div></details>
+</header>
+
+<main>
+<section class="try" id="try" aria-label="Try it">
+  <div class="head">
+    <h1>Stop typing up invoices.</h1>
+    <p>It reads the paper and fills in the sheet.</p>
+  </div>
+  <div class="bed">
+    <div class="pick" role="group" aria-label="Choose a sample paper" id="pick"></div>
+    <div class="view" id="view" tabindex="0" role="region" aria-label="The sample paper"><div class="hold"><article class="paper" id="paper"></article><i class="beam" id="beam" hidden></i></div></div>
+  </div>
+  <div class="act">
+    <button class="btn" id="go" type="button">Read this invoice</button>
+    <button class="btn line" id="csv" type="button" disabled>Download CSV</button>
+  </div>
+  <div class="sheet" id="sheet">
+    <div class="tabs" role="group" aria-label="Sheet view"><button type="button" data-tab="one" aria-pressed="true">This paper</button><button type="button" data-tab="all" aria-pressed="false">All papers</button></div>
+    <div class="say" id="say" role="status" aria-live="polite"></div>
+    <div id="grid"></div>
+  </div>
+  <p class="plain">These are prepared examples. Nothing is uploaded and no AI runs in this page.</p>
+</section>
+
+<section class="how" id="how">
+  <h2>Follow one number from the glovebox to your books</h2>
+  <ol>
+    <li><div><h3>Snap it or forward it</h3><p>Take a photo of the receipt, or send the invoice email to your Docketlark address.</p></div>
+      <div class="strip torn"><span>TOTAL</span><b>$128.02</b></div></li>
+    <li><div><h3>It fills in the row</h3><p>Supplier, date, items, GST and total each get their own cell. If the sums are off, it tells you.</p></div>
+      <div class="strip cell"><i>8</i><span>Total</span><b>128.02</b></div></li>
+    <li><div><h3>You take the file</h3><p>Check it, fix anything you like, then download a CSV. It opens in Excel or Google Sheets.</p></div>
+      <div class="strip csv"><code>Wattle Road Fuel,004417,9 Dec 2026,<b>128.02</b></code></div></li>
+  </ol>
+</section>
+
+<section class="reads" id="reads">
+  <h2>What it can read, and what it can't</h2>
+  <dl>
+    <div><dt>Reads well</dt><dd><ul><li>Printed tax invoices</li><li>PDF invoices from email</li><li>Till and fuel receipts, creases and all</li><li>Delivery dockets with prices</li></ul></dd></div>
+    <div><dt>Reads, then asks you to check</dt><dd><ul><li>Faded ink</li><li>Neat handwriting</li><li>A number sitting on a fold</li></ul></dd></div>
+    <div><dt>Can't read yet</dt><dd><ul><li>Photos too dark to read yourself</li><li>Statements that list many invoices</li><li>Papers that aren't in English</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="prices" id="prices">
+  <h2>How many papers land on your desk?</h2>
+  <div class="cost">
+    <div class="ask">
+      <label for="n"><output id="nOut" for="n">120</output> <span>a month</span></label>
+      <input type="range" id="n" min="5" max="700" step="5" value="120">
+      <div class="ends" aria-hidden="true"><span>5</span><span>700</span></div>
+      <p id="typing"></p>
+      <div class="bill" role="group" aria-label="How you pay"><button type="button" data-bill="m" aria-pressed="true">Monthly</button><button type="button" data-bill="y" aria-pressed="false">Yearly, 2 months free</button></div>
+    </div>
+    <div class="plans" id="plans" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="faq" id="questions">
+  <h2>Common questions</h2>
+  <div>
+    <details open><summary>What if it reads something wrong?</summary><p>Click the cell and type over it. Docketlark checks the sums again straight away, and your version is the one that goes in the file.</p></details>
+    <details><summary>What happens when a supplier's total is wrong?</summary><p>It tells you how much it's out by. You can use the worked-out total or keep the printed one. It never changes a number without asking.</p></details>
+    <details><summary>Does it know about GST?</summary><p>Yes. It reads the GST line and works out if your supplier's prices already include it.</p></details>
+    <details><summary>Can my bookkeeper use it too?</summary><p>Yes. The Office plan has a separate sign-in for each person. On the other plans, send them the CSV.</p></details>
+    <details><summary>Can I stop paying whenever I like?</summary><p>Yes. Monthly plans stop at the end of the month. You can download your sheets first.</p></details>
+  </div>
+</section>
+
+<section class="start" id="start">
+  <div><h2>Start with the pile you've got</h2><p>The first 10 papers each month are free. You don't need a card.</p></div>
+  <form id="form" novalidate>
+    <div class="fld"><label for="fn">Your name</label><input id="fn" name="name" autocomplete="name"><p class="err" id="fn-e"></p></div>
+    <div class="fld"><label for="fe">Email</label><input id="fe" name="email" type="email" autocomplete="email" placeholder="you@example.com"><p class="err" id="fe-e"></p></div>
+    <div class="fld"><label for="fp">Plan</label><select id="fp" name="plan"><option>Pocket</option><option>Shop</option><option>Office</option></select><p class="err" id="fp-e"></p></div>
+    <button class="btn" type="submit">Set up my sheet</button>
+  </form>
+</section>
+</main>
+<footer><p>Sample project by Imeth K. Docketlark is a made-up business.</p><p>The suppliers and prices are made up too.</p><a href="#try">Back to the top</a></footer>
+<script src="app.js"></script>
+</body>
+</html>
