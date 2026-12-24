@@ -1,4 +1,4 @@
-/* Docketlark sample page. The four papers are prepared examples: nothing is uploaded and no AI runs here. */
+/* Docketlark sample page. This page is a demo with four prepared examples: nothing is uploaded and no paper is really being read. */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const money = n => n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
